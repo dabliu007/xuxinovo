@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido em Preparo - iFood</title>
+    <link rel="icon" type="image/png" href="https://logodownload.org/wp-content/uploads/2017/05/ifood-logo-0.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #ea1d2c;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            flex: 1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .main-content {
+            padding: 3rem 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .status-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ea1d2c, #ff4757);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(234, 29, 44, 0.4);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 20px rgba(234, 29, 44, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(234, 29, 44, 0);
+            }
+        }
+
+        .status-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .status-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .delivery-info {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .delivery-time {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ea1d2c;
+            margin-bottom: 0.5rem;
+        }
+
+        .delivery-label {
+            font-size: 1rem;
+            color: #6b7280;
+        }
+
+        .order-number {
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .order-number-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-number-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .lucide {
+            width: 48px;
+            height: 48px;
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            .status-title {
+                font-size: 1.5rem;
+            }
+            
+            .status-subtitle {
+                font-size: 1rem;
+            }
+            
+            .delivery-time {
+                font-size: 2rem;
+            }
+            
+            .delivery-info {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <img src="https://logodownload.org/wp-content/uploads/2017/05/ifood-logo-01.png" alt="iFood" class="logo">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="status-icon">
+                <i data-lucide="chef-hat"></i>
+            </div>
+
+            <h1 class="status-title">Pedido sendo preparado!</h1>
+            <p class="status-subtitle">Seu pedido está sendo preparado com muito carinho</p>
+
+            <div class="delivery-info">
+                <div class="delivery-time">45 min</div>
+                <div class="delivery-label">Tempo estimado de entrega</div>
+            </div>
+
+            <div class="order-number">
+                <div class="order-number-label">Número do pedido</div>
+                <div class="order-number-value" id="orderNumber"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Generate random order number
+        const generateOrderNumber = () => {
+            const randomNum = Math.floor(Math.random() * 900000) + 100000;
+            return `#${randomNum}`;
+        };
+
+        // Update order number
+        document.getElementById('orderNumber').textContent = generateOrderNumber();
+    </script>
+
+    <!-- New Pixel Tracking Script -->
+    <script>
+      window.pixelId = "68bf343e03e393beafa626b0";
+      var a = document.createElement("script");
+      a.setAttribute("async", "");
+      a.setAttribute("defer", "");
+      a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+      document.head.appendChild(a);
+    </script>
+</body>
+</html>
